@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐛 AgroIA - Detección de Plagas en Tiempo Real</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .main-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .navbar-custom {
+            background: linear-gradient(90deg, #2c3e50, #3498db);
+            border-radius: 15px 15px 0 0;
+        }
+        
+        .card-custom {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .card-custom:hover {
+            transform: translateY(-5px);
+        }
+        
+        .video-container {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            background: #000;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-stream {
+            width: 100%;
+            height: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* Responsive video */
+        @media (max-width: 768px) {
+            .video-container {
+                height: 300px;
+            }
+            .video-stream {
+                max-height: 300px;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .video-container {
+                height: 500px;
+            }
+            .video-stream {
+                max-height: 500px;
+            }
+        }
+        
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+        
+        .status-online {
+            background-color: #27ae60;
+            box-shadow: 0 0 10px rgba(39, 174, 96, 0.5);
+        }
+        
+        .status-offline {
+            background-color: #e74c3c;
+        }
+        
+        .detection-item {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 10px;
+            padding: 10px;
+            margin: 5px 0;
+            border-left: 4px solid #3498db;
+        }
+        
+        .confidence-bar {
+            height: 8px;
+            background: linear-gradient(90deg, #e74c3c, #f39c12, #27ae60);
+            border-radius: 4px;
+            margin-top: 5px;
+        }
+        
+        .stats-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 15px;
+        }
+        
+        .btn-custom {
+            border-radius: 25px;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .pest-icon {
+            font-size: 2rem;
+            margin: 10px;
+        }
+        
+        .fps-display {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-family: monospace;
+        }
+        
+        .detection-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .detection-box {
+            position: absolute;
+            border: 3px solid;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .detection-label {
+            position: absolute;
+            top: -25px;
+            left: 0;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .pest-example-item {
+            text-align: center;
+            margin-bottom: 10px;
+            padding: 5px;
+            border-radius: 8px;
+            background: #f8f9fa;
+            transition: transform 0.2s ease;
+        }
+
+        .pest-example-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .pest-example-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #dee2e6;
+            margin-bottom: 5px;
+        }
+
+        .pest-example-label {
+            margin-top: 5px;
+        }
+
+        .pest-example-label .badge {
+            font-size: 0.6rem;
+            padding: 3px 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid py-4">
+        <div class="main-container">
+            <!-- Navbar -->
+            <nav class="navbar navbar-expand-lg navbar-custom text-white">
+                <div class="container-fluid">
+                    <span class="navbar-brand mb-0 h1">
+                        <i class="fas fa-bug pest-icon"></i>
+                        AgroIA - Detección de Plagas
+                    </span>
+                    <div class="d-flex gap-2">
+                        <button id="btnStart" class="btn btn-success btn-custom">
+                            <i class="fas fa-play"></i> Iniciar
+                        </button>
+                        <button id="btnStop" class="btn btn-danger btn-custom" disabled>
+                            <i class="fas fa-stop"></i> Detener
+                        </button>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="container-fluid p-4">
+                <div class="row g-4">
+                    <!-- Panel de Control -->
+                    <div class="col-lg-4">
+                        <!-- Estado del Sistema -->
+                        <div class="card card-custom mb-4">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-cog"></i> Estado del Sistema
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <span class="status-indicator status-offline" id="statusIndicator"></span>
+                                    <span id="statusText">Desconectado</span>
+                                </div>
+                                <div class="row text-center">
+                                    <div class="col-6">
+                                        <div class="stats-card p-3 rounded">
+                                            <h6 class="mb-1">FPS</h6>
+                                            <h4 id="fpsValue">0</h4>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="stats-card p-3 rounded">
+                                            <h6 class="mb-1">Detecciones</h6>
+                                            <h4 id="totalDetections">0</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Configuración -->
+                        <div class="card card-custom mb-4">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-sliders-h"></i> Configuración
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label class="form-label">Umbral de Confianza</label>
+                                    <input type="range" class="form-range" id="confSlider" 
+                                           min="0.1" max="0.9" step="0.05" value="0.5">
+                                    <div class="d-flex justify-content-between">
+                                        <small>0.1</small>
+                                        <span id="confValue">0.5</span>
+                                        <small>0.9</small>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Cámara</label>
+                                    <select class="form-select" id="cameraSelect">
+                                        <option value="0">Cámara 0</option>
+                                        <option value="1" selected>Cámara 1 (Recomendada)</option>
+                                        <option value="2">Cámara 2</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Información de Plagas -->
+                        <div class="card card-custom mb-4">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-info-circle"></i> Plagas Detectables
+                                </h5>
+                            </div>
+                            <div class="card-body" style="max-height: 300px; overflow-y: auto;">
+                                <div class="row g-2">
+                                    <div class="col-6">
+                                        <div class="pest-example-item">
+                                            <img src="{{ url_for('static', filename='pest_examples/pest_00_army_worm.jpg') }}" 
+                                                 class="pest-example-img" alt="Army Worm">
+                                            <div class="pest-example-label">
+                                                <span class="badge bg-danger">Army Worm</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="pest-example-item">
+                                            <img src="{{ url_for('static', filename='pest_examples/pest_01_legume_blister_beetle.jpg') }}" 
+                                                 class="pest-example-img" alt="Legume Blister Beetle">
+                                            <div class="pest-example-label">
+                                                <span class="badge bg-warning">Legume Blister Beetle</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="pest-example-item">
+                                            <img src="{{ url_for('static', filename='pest_examples/pest_02_red_spider.jpg') }}" 
+                                                 class="pest-example-img" alt="Red Spider">
+                                            <div class="pest-example-label">
+                                                <span class="badge bg-info">Red Spider</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="pest-example-item">
+                                            <img src="{{ url_for('static', filename='pest_examples/pest_03_rice_gall_midge.jpg') }}" 
+                                                 class="pest-example-img" alt="Rice Gall Midge">
+                                            <div class="pest-example-label">
+                                                <span class="badge bg-secondary">Rice Gall Midge</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="pest-example-item">
+                                            <img src="{{ url_for('static', filename='pest_examples/pest_04_rice_leaf_roller.jpg') }}" 
+                                                 class="pest-example-img" alt="Rice Leaf Roller">
+                                            <div class="pest-example-label">
+                                                <span class="badge bg-primary">Rice Leaf Roller</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="pest-example-item">
+                                            <img src="{{ url_for('static', filename='pest_examples/pest_05_rice_leafhopper.jpg') }}" 
+                                                 class="pest-example-img" alt="Rice Leafhopper">
+                                            <div class="pest-example-label">
+                                                <span class="badge bg-success">Rice Leafhopper</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="pest-example-item">
+                                            <img src="{{ url_for('static', filename='pest_examples/pest_06_rice_water_weevil.jpg') }}" 
+                                                 class="pest-example-img" alt="Rice Water Weevil">
+                                            <div class="pest-example-label">
+                                                <span class="badge bg-dark">Rice Water Weevil</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="pest-example-item">
+                                            <img src="{{ url_for('static', filename='pest_examples/pest_07_wheat_phloeothrips.jpg') }}" 
+                                                 class="pest-example-img" alt="Wheat Phloeothrips">
+                                            <div class="pest-example-label">
+                                                <span class="badge bg-light text-dark">Wheat Phloeothrips</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="pest-example-item">
+                                            <img src="{{ url_for('static', filename='pest_examples/pest_08_white_backed_plant_hopper.jpg') }}" 
+                                                 class="pest-example-img" alt="White Backed Plant Hopper">
+                                            <div class="pest-example-label">
+                                                <span class="badge bg-info">White Backed Plant Hopper</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="pest-example-item">
+                                            <img src="{{ url_for('static', filename='pest_examples/pest_09_yellow_rice_borer.jpg') }}" 
+                                                 class="pest-example-img" alt="Yellow Rice Borer">
+                                            <div class="pest-example-label">
+                                                <span class="badge bg-warning">Yellow Rice Borer</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr>
+                                <small class="text-muted">
+                                    <i class="fas fa-lightbulb"></i> 
+                                    El sistema puede detectar 10 tipos diferentes de plagas agrícolas en tiempo real.
+                                </small>
+                            </div>
+                        </div>
+
+                        <!-- Detecciones Recientes -->
+                        <div class="card card-custom">
+                            <div class="card-header bg-warning text-dark">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-eye"></i> Detecciones Recientes
+                                </h5>
+                            </div>
+                            <div class="card-body" style="max-height: 200px; overflow-y: auto;">
+                                <div id="recentDetections">
+                                    <p class="text-muted text-center">No hay detecciones</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Video y Gráficos -->
+                    <div class="col-lg-8">
+                        <!-- Video Stream -->
+                        <div class="card card-custom mb-4">
+                            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-video"></i> Cámara en Tiempo Real
+                                </h5>
+                                <button id="btnFullscreen" class="btn btn-outline-light btn-sm">
+                                    <i class="fas fa-expand"></i> Pantalla Completa
+                                </button>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="video-container">
+                                    <img id="videoStream" class="video-stream" 
+                                         src="{{ url_for('video_feed') }}" 
+                                         alt="Video Stream">
+                                    <div class="fps-display" id="fpsDisplay">FPS: 0</div>
+                                    <div class="detection-overlay" id="detectionOverlay"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Estadísticas por Clase -->
+                        <div class="card card-custom mb-4">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-chart-bar"></i> Estadísticas por Clase
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="classChart" height="200"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Información del Sistema -->
+                        <div class="card card-custom">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-cogs"></i> Información del Sistema
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <h6><i class="fas fa-brain text-primary"></i> Modelo</h6>
+                                        <p class="mb-2">YOLOv8 - Detección de Objetos</p>
+                                        <small class="text-muted">Entrenado para detectar plagas agrícolas</small>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6><i class="fas fa-video text-success"></i> Resolución</h6>
+                                        <p class="mb-2">640x480 píxeles</p>
+                                        <small class="text-muted">Optimizado para velocidad y precisión</small>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6><i class="fas fa-tachometer-alt text-warning"></i> Rendimiento</h6>
+                                        <p class="mb-2">~15 FPS en tiempo real</p>
+                                        <small class="text-muted">Procesamiento optimizado con GPU</small>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6><i class="fas fa-bug text-danger"></i> Precisión</h6>
+                                        <p class="mb-2">Umbral configurable</p>
+                                        <small class="text-muted">Ajusta la sensibilidad de detección</small>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="text-center">
+                                    <small class="text-muted">
+                                        <i class="fas fa-info-circle"></i>
+                                        Sistema desarrollado con Python, OpenCV y YOLOv8
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Variables globales
+        let isRunning = false;
+        let detectionData = {};
+        let classChart = null;
+        let updateInterval = null;
+
+        // Elementos del DOM
+        const btnStart = document.getElementById('btnStart');
+        const btnStop = document.getElementById('btnStop');
+        const statusIndicator = document.getElementById('statusIndicator');
+        const statusText = document.getElementById('statusText');
+        const fpsValue = document.getElementById('fpsValue');
+        const fpsDisplay = document.getElementById('fpsDisplay');
+        const totalDetections = document.getElementById('totalDetections');
+        const confSlider = document.getElementById('confSlider');
+        const confValue = document.getElementById('confValue');
+        const cameraSelect = document.getElementById('cameraSelect');
+        const recentDetections = document.getElementById('recentDetections');
+        const detectionOverlay = document.getElementById('detectionOverlay');
+        const btnFullscreen = document.getElementById('btnFullscreen');
+        const videoContainer = document.querySelector('.video-container');
+
+        // Inicializar aplicación
+        function initApp() {
+            setupEventListeners();
+            initChart();
+            updateUI();
+        }
+
+        // Configurar event listeners
+        function setupEventListeners() {
+            btnStart.addEventListener('click', startDetection);
+            btnStop.addEventListener('click', stopDetection);
+            confSlider.addEventListener('input', updateConfidence);
+            cameraSelect.addEventListener('change', updateCamera);
+            btnFullscreen.addEventListener('click', toggleFullscreen);
+        }
+
+        // Iniciar detección
+        async function startDetection() {
+            try {
+                const response = await fetch('/api/start', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        conf_threshold: parseFloat(confSlider.value),
+                        camera_index: parseInt(cameraSelect.value)
+                    })
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    isRunning = true;
+                    updateUI();
+                    startDataUpdates();
+                    showNotification('Detección iniciada', 'success');
+                } else {
+                    showNotification('Error al iniciar detección', 'error');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showNotification('Error de conexión', 'error');
+            }
+        }
+
+        // Detener detección
+        async function stopDetection() {
+            try {
+                const response = await fetch('/api/stop', {
+                    method: 'POST'
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    isRunning = false;
+                    updateUI();
+                    stopDataUpdates();
+                    showNotification('Detección detenida', 'info');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showNotification('Error al detener detección', 'error');
+            }
+        }
+
+        // Actualizar confianza
+        async function updateConfidence() {
+            const conf = parseFloat(confSlider.value);
+            confValue.textContent = conf.toFixed(2);
+            
+            if (isRunning) {
+                try {
+                    await fetch('/api/update_conf', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            conf_threshold: conf
+                        })
+                    });
+                } catch (error) {
+                    console.error('Error updating confidence:', error);
+                }
+            }
+        }
+
+        // Actualizar cámara
+        function updateCamera() {
+            if (isRunning) {
+                showNotification('Reinicia la detección para cambiar de cámara', 'warning');
+            }
+        }
+
+        // Iniciar actualizaciones de datos
+        function startDataUpdates() {
+            updateInterval = setInterval(updateData, 1000); // Actualizar cada segundo
+        }
+
+        // Detener actualizaciones de datos
+        function stopDataUpdates() {
+            if (updateInterval) {
+                clearInterval(updateInterval);
+                updateInterval = null;
+            }
+        }
+
+        // Actualizar datos
+        async function updateData() {
+            try {
+                const response = await fetch('/api/detections');
+                detectionData = await response.json();
+                updateUI();
+            } catch (error) {
+                console.error('Error updating data:', error);
+            }
+        }
+
+        // Actualizar interfaz
+        function updateUI() {
+            // Estado del sistema
+            if (isRunning) {
+                statusIndicator.className = 'status-indicator status-online';
+                statusText.textContent = 'Conectado';
+                btnStart.disabled = true;
+                btnStop.disabled = false;
+            } else {
+                statusIndicator.className = 'status-indicator status-offline';
+                statusText.textContent = 'Desconectado';
+                btnStart.disabled = false;
+                btnStop.disabled = true;
+            }
+
+            // FPS
+            const fps = detectionData.fps || 0;
+            fpsValue.textContent = Math.round(fps);
+            fpsDisplay.textContent = `FPS: ${Math.round(fps)}`;
+
+            // Total de detecciones
+            totalDetections.textContent = detectionData.total_count || 0;
+
+            // Detecciones recientes
+            updateRecentDetections();
+
+            // Gráfico de clases
+            updateClassChart();
+        }
+
+        // Actualizar detecciones recientes
+        function updateRecentDetections() {
+            const detections = detectionData.detections || [];
+            
+            if (detections.length === 0) {
+                recentDetections.innerHTML = '<p class="text-muted text-center">No hay detecciones</p>';
+                return;
+            }
+
+            let html = '';
+            detections.forEach((detection, index) => {
+                const confidencePercent = Math.round(detection.confidence * 100);
+                html += `
+                    <div class="detection-item">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <strong>${detection.class}</strong>
+                            <span class="badge bg-primary">${confidencePercent}%</span>
+                        </div>
+                        <div class="confidence-bar" style="width: ${confidencePercent}%"></div>
+                    </div>
+                `;
+            });
+
+            recentDetections.innerHTML = html;
+        }
+
+        // Inicializar gráfico
+        function initChart() {
+            const ctx = document.getElementById('classChart').getContext('2d');
+            classChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        data: [],
+                        backgroundColor: [
+                            '#FF6384',
+                            '#36A2EB',
+                            '#FFCE56',
+                            '#4BC0C0',
+                            '#9966FF',
+                            '#FF9F40',
+                            '#FF6384',
+                            '#C9CBCF',
+                            '#4BC0C0',
+                            '#FF6384'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+
+        // Actualizar gráfico de clases
+        function updateClassChart() {
+            if (!classChart) return;
+
+            const classCounts = detectionData.class_counts || {};
+            const labels = Object.keys(classCounts);
+            const data = Object.values(classCounts);
+
+            classChart.data.labels = labels;
+            classChart.data.datasets[0].data = data;
+            classChart.update();
+        }
+
+        // Mostrar notificación
+        function showNotification(message, type) {
+            // Crear elemento de notificación
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type === 'error' ? 'danger' : type} alert-dismissible fade show position-fixed`;
+            notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            notification.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+
+            document.body.appendChild(notification);
+
+            // Auto-remover después de 3 segundos
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 3000);
+        }
+
+        // Pantalla completa
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                videoContainer.requestFullscreen().then(() => {
+                    btnFullscreen.innerHTML = '<i class="fas fa-compress"></i> Salir';
+                    showNotification('Pantalla completa activada', 'info');
+                }).catch(err => {
+                    console.error('Error al entrar en pantalla completa:', err);
+                    showNotification('Error al activar pantalla completa', 'error');
+                });
+            } else {
+                document.exitFullscreen().then(() => {
+                    btnFullscreen.innerHTML = '<i class="fas fa-expand"></i> Pantalla Completa';
+                    showNotification('Pantalla completa desactivada', 'info');
+                }).catch(err => {
+                    console.error('Error al salir de pantalla completa:', err);
+                });
+            }
+        }
+
+        // Inicializar cuando se carga la página
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
