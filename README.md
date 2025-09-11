@@ -1,5 +1,30 @@
 # 🐛 Sistema de Detección de Plagas con YOLOv8
-# 🐛 Pest Detection System with YOLOv8
+## 🐛 Pest Detection System with YOLOv8
+
+[![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://python.org)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-red.svg)](https://pytorch.org)
+[![YOLOv8](https://img.shields.io/badge/YOLOv8-8.1.26-green.svg)](https://github.com/ultralytics/ultralytics)
+[![CUDA](https://img.shields.io/badge/CUDA-11.0%2B-yellow.svg)](https://developer.nvidia.com/cuda-toolkit)
+[![License](https://img.shields.io/badge/License-MIT-purple.svg)](LICENSE)
+
+> **Sistema de detección de plagas agrícolas en tiempo real usando YOLOv8**  
+> **Real-time agricultural pest detection system using YOLOv8**
+
+## ✨ Características Principales / Key Features
+
+- 🎯 **Detección en tiempo real** de 10 tipos de plagas agrícolas
+- 🧠 **Modelo YOLOv8** optimizado para precisión y velocidad
+- 📚 **Documentación educativa** completa sobre YOLO y deep learning
+- 🔧 **Fácil configuración** con instrucciones paso a paso
+- 📊 **Métricas detalladas** de rendimiento y evaluación
+- 🌍 **Bilingüe** (Español/Inglés) para alcance global
+
+**- 🎯 Real-time detection of 10 types of agricultural pests**
+**- 🧠 YOLOv8 model optimized for accuracy and speed**
+**- 📚 Complete educational documentation about YOLO and deep learning**
+**- 🔧 Easy setup with step-by-step instructions**
+**- 📊 Detailed performance and evaluation metrics**
+**- 🌍 Bilingual (Spanish/English) for global reach**
 
 ## 📋 Tabla de Contenidos / Table of Contents
 - [Descripción del Proyecto / Project Description](#descripción-del-proyecto--project-description)
@@ -43,7 +68,7 @@ Este proyecto implementa un sistema de detección de plagas agrícolas utilizand
 
 ---
 
-## 🤖 ¿Qué es YOLO? / What is YOLO?
+## 🤁E¿Qué es YOLO? / What is YOLO?
 
 ### 🔬 Conceptos Fundamentales / Fundamental Concepts
 
@@ -75,17 +100,17 @@ Este proyecto implementa un sistema de detección de plagas agrícolas utilizand
    - **Single pass through the neural network**
    - **Very fast compared to two-stage methods (R-CNN, Fast R-CNN)**
 
-#### 🏗️ Arquitectura de YOLOv8 / YOLOv8 Architecture
+#### 🏗�E�EArquitectura de YOLOv8 / YOLOv8 Architecture
 
 ```
 Input Image (640x640x3)
-        ↓
+        ↁE
    Backbone (CSPDarknet)
-        ↓
+        ↁE
    Neck (PANet + FPN)
-        ↓
+        ↁE
    Head (Detection Head)
-        ↓
+        ↁE
 Output: Bounding Boxes + Classes + Confidence
 ```
 
@@ -208,17 +233,17 @@ https://universe.roboflow.com/aryan-serasinghe-mwhtn/pest-dc2xk/dataset/3
 dataset/
 ├── data.yaml                 # Configuración del dataset
 ├── train/                    # Conjunto de entrenamiento (70%)
-│   ├── images/              # 703 imágenes de entrenamiento
-│   └── labels/              # 703 archivos de etiquetas
+━E  ├── images/              # 703 imágenes de entrenamiento
+━E  └── labels/              # 703 archivos de etiquetas
 ├── valid/                    # Conjunto de validación (20%)
-│   ├── images/              # 201 imágenes de validación
-│   └── labels/              # 201 archivos de etiquetas
+━E  ├── images/              # 201 imágenes de validación
+━E  └── labels/              # 201 archivos de etiquetas
 └── test/                     # Conjunto de prueba (10%)
     ├── images/              # 99 imágenes de prueba
     └── labels/              # 99 archivos de etiquetas
 ```
 
-### ⚠️ Nota Importante / Important Note
+### ⚠�E�ENota Importante / Important Note
 
 **El dataset NO está incluido en el repositorio de GitHub debido a su tamaño (>100MB).**
 **The dataset is NOT included in the GitHub repository due to its size (>100MB).**
@@ -245,7 +270,7 @@ names: ['army worm', 'legume blister beetle', 'red spider', 'rice gall midge',
 
 ---
 
-## ⚙️ Instalación y Configuración / Installation and Setup
+## ⚙︁EInstalación y Configuración / Installation and Setup
 
 ### 🔧 Requisitos del Sistema / System Requirements
 
@@ -264,8 +289,8 @@ cd Vicente-project
 
 2. **Descargar el dataset / Download the dataset**
 
-**⚠️ IMPORTANTE: El dataset no está incluido en el repositorio debido a su tamaño (>100MB)**
-**⚠️ IMPORTANT: The dataset is not included in the repository due to its size (>100MB)**
+**⚠�E�EIMPORTANTE: El dataset no está incluido en el repositorio debido a su tamaño (>100MB)**
+**⚠�E�EIMPORTANT: The dataset is not included in the repository due to its size (>100MB)**
 
 **Descargar desde Roboflow:**
 1. Ve a: https://universe.roboflow.com/aryan-serasinghe-mwhtn/pest-dc2xk/dataset/3
@@ -276,11 +301,11 @@ cd Vicente-project
 dataset/
 ├── data.yaml
 ├── train/
-│   ├── images/
-│   └── labels/
+━E  ├── images/
+━E  └── labels/
 ├── valid/
-│   ├── images/
-│   └── labels/
+━E  ├── images/
+━E  └── labels/
 └── test/
     ├── images/
     └── labels/
@@ -295,11 +320,11 @@ dataset/
 dataset/
 ├── data.yaml
 ├── train/
-│   ├── images/
-│   └── labels/
+━E  ├── images/
+━E  └── labels/
 ├── valid/
-│   ├── images/
-│   └── labels/
+━E  ├── images/
+━E  └── labels/
 └── test/
     ├── images/
     └── labels/
@@ -474,9 +499,9 @@ Durante el entrenamiento, verás métricas como:
 
 ---
 
-## ❓ Preguntas Frecuentes / FAQ
+## ❁EPreguntas Frecuentes / FAQ
 
-### 🤔 Preguntas Teóricas / Theoretical Questions
+### 🤁EPreguntas Teóricas / Theoretical Questions
 
 **Q: ¿Por qué YOLO es más rápido que otros métodos?**
 **Q: Why is YOLO faster than other methods?**
@@ -602,5 +627,3 @@ Para preguntas o sugerencias, por favor abre un issue en GitHub.
 **¡Feliz aprendizaje y detección de plagas! 🐛🔍**
 
 **Happy learning and pest detection! 🐛🔍**
-#   p e s t - d e t e c t i o n  
- 
