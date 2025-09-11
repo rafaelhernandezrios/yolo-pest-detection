@@ -2,9 +2,11 @@
 ## 🐛 Pest Detection System with YOLOv8
 
 [![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://python.org)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-red.svg)](https://pytorch.org)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.5.1-red.svg)](https://pytorch.org)
 [![YOLOv8](https://img.shields.io/badge/YOLOv8-8.1.26-green.svg)](https://github.com/ultralytics/ultralytics)
-[![CUDA](https://img.shields.io/badge/CUDA-11.0%2B-yellow.svg)](https://developer.nvidia.com/cuda-toolkit)
+[![CUDA](https://img.shields.io/badge/CUDA-12.1-yellow.svg)](https://developer.nvidia.com/cuda-toolkit)
+[![Flask](https://img.shields.io/badge/Flask-3.1.2-lightgrey.svg)](https://flask.palletsprojects.com)
+[![OpenCV](https://img.shields.io/badge/OpenCV-4.12.0-orange.svg)](https://opencv.org)
 [![License](https://img.shields.io/badge/License-MIT-purple.svg)](LICENSE)
 
 > **Sistema de detección de plagas agrícolas en tiempo real usando YOLOv8**
@@ -89,6 +91,20 @@ pip install -r requirements.txt
 
 **⏱️ Tiempo estimado: 5-10 minutos / Estimated time: 5-10 minutes**
 
+#### Verificar Instalación / Verify Installation
+
+```bash
+# Verificar que todo esté correctamente instalado / Check that everything is correctly installed
+python verificar_instalacion.py
+```
+
+Este script verificará:
+- ✅ Versiones de Python y paquetes
+- ✅ Disponibilidad de CUDA/GPU
+- ✅ Cámara funcionando
+- ✅ Archivos del proyecto presentes
+- ✅ Modelo entrenado (si existe)
+
 ---
 
 ### 🚀 Paso 3: Ejecutar la Aplicación / Step 3: Run Application
@@ -159,6 +175,37 @@ python realtime_fast.py
 **❌ Error de dependencias / Dependencies error**
 - Asegúrate de que Python 3.8+ está instalado
 - Reinstala las dependencias: `pip install -r requirements.txt --force-reinstall`
+
+## 📋 Requisitos del Sistema / System Requirements
+
+### 🖥️ Hardware Mínimo / Minimum Hardware
+
+- **Python**: 3.8 o superior (probado con 3.9+) / 3.8 or higher (tested with 3.9+)
+- **RAM**: Mínimo 8GB, recomendado 16GB / Minimum 8GB, recommended 16GB
+- **GPU**: NVIDIA con CUDA 12.1 (opcional pero recomendado) / NVIDIA with CUDA 12.1 (optional but recommended)
+- **Cámara**: Webcam para detección en tiempo real / Webcam for real-time detection
+- **Espacio**: ~2GB para dependencias + dataset / ~2GB for dependencies + dataset
+
+### 📦 Versiones Probadas / Tested Versions
+
+| Paquete / Package | Versión / Version | Notas / Notes |
+|------------------|------------------|---------------|
+| **PyTorch** | 2.5.1+cu121 | Con soporte CUDA / With CUDA support |
+| **YOLOv8** | 8.1.26 | Última versión estable / Latest stable |
+| **OpenCV** | 4.12.0.88 | Procesamiento de imágenes / Image processing |
+| **Flask** | 3.1.2 | Framework web / Web framework |
+| **NumPy** | 2.0.2 | Computación numérica / Numerical computing |
+| **Pandas** | 2.3.2 | Análisis de datos / Data analysis |
+| **Matplotlib** | 3.9.4 | Visualización / Visualization |
+
+### ⚡ Rendimiento Esperado / Expected Performance
+
+| Configuración / Setup | FPS | Tiempo de Entrenamiento / Training Time |
+|----------------------|-----|----------------------------------------|
+| **GPU NVIDIA RTX 3080+** | 25-30 | 30-45 minutos / minutes |
+| **GPU NVIDIA GTX 1660+** | 15-20 | 45-60 minutos / minutes |
+| **CPU Intel i7/AMD Ryzen 7** | 5-10 | 2-3 horas / hours |
+| **CPU Intel i5/AMD Ryzen 5** | 3-8 | 3-4 horas / hours |
 
 ## 🌐 Aplicación Web / Web Application
 

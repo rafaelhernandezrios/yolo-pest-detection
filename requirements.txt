@@ -1,23 +1,28 @@
-# Core dependencies
+# Core dependencies - Versiones probadas y funcionando
 ultralytics==8.1.26
-opencv-python>=4.8.0
+opencv-python==4.12.0.88
 torch==2.5.1+cu121
 torchvision==0.20.1+cu121
 
 # Additional dependencies
-numpy>=1.24.0
-Pillow>=10.0.0
-PyYAML>=6.0
-requests>=2.31.0
-scipy>=1.7.3
-tqdm>=4.66.2
-matplotlib>=3.7.0
-seaborn>=0.11.2
-pandas>=2.0.0
+numpy==2.0.2
+Pillow==11.3.0
+PyYAML==6.0.2
+requests==2.32.5
+scipy==1.13.1
+tqdm==4.67.1
+matplotlib==3.9.4
+seaborn==0.13.2
+pandas==2.3.2
 
 # Web application
-Flask>=2.3.0
-Flask-CORS>=4.0.0
+Flask==3.1.2
+Flask-CORS==6.0.1
 
 # Optional - for visualization
-tensorboard>=2.16.0 
+tensorboard==2.20.0
+
+# Additional packages (instalados automáticamente)
+# torchaudio==2.5.1+cu121
+# onnx==1.19.0
+# protobuf==6.32.0 
