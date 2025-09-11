@@ -30,6 +30,177 @@
 **- 📊 Detailed performance and evaluation metrics**
 **- 🌍 Bilingual (Spanish/English) for global reach**
 
+## 🧠 Tecnologías Utilizadas - Explicación para Principiantes
+## 🧠 Technologies Used - Explanation for Beginners
+
+### ¿Qué es cada tecnología y por qué la usamos? / What is each technology and why do we use it?
+
+#### 🐍 **Python** - El Lenguaje de Programación / The Programming Language
+**¿Qué es? / What is it?**
+- Python es un lenguaje de programación muy fácil de aprender
+- Se usa para crear aplicaciones, analizar datos y hacer inteligencia artificial
+- Es como dar instrucciones a una computadora en un idioma casi humano
+
+**¿Por qué lo usamos? / Why do we use it?**
+- Es perfecto para principiantes (sintaxis simple)
+- Tiene muchas librerías para inteligencia artificial
+- Es el estándar en la industria para proyectos de IA
+
+**Ejemplo simple / Simple example:**
+```python
+# Esto es Python - muy fácil de leer / This is Python - very easy to read
+print("Hola mundo")  # Imprime "Hola mundo" / Prints "Hello world"
+```
+
+---
+
+#### 🧠 **YOLOv8** - El Cerebro que Detecta Plagas / The Brain that Detects Pests
+**¿Qué es? / What is it?**
+- YOLO significa "You Only Look Once" (Solo Miras Una Vez)
+- Es un algoritmo de inteligencia artificial que puede "ver" y reconocer objetos
+- Es como enseñarle a una computadora a identificar cosas en fotos
+
+**¿Cómo funciona? / How does it work?**
+1. **Entrenamiento**: Le mostramos miles de fotos de plagas etiquetadas
+2. **Aprendizaje**: El algoritmo aprende los patrones de cada plaga
+3. **Detección**: Cuando ve una nueva imagen, puede identificar plagas automáticamente
+
+**¿Por qué YOLOv8? / Why YOLOv8?**
+- Es súper rápido (puede procesar 30+ imágenes por segundo)
+- Es muy preciso en la detección
+- Es la versión más moderna y mejorada
+
+---
+
+#### 🎥 **OpenCV** - Los Ojos del Sistema / The Eyes of the System
+**¿Qué es? / What is it?**
+- OpenCV es una librería que permite a las computadoras "ver" y procesar imágenes
+- Puede leer cámaras, modificar fotos, detectar colores y formas
+- Es como darle ojos y cerebro visual a la computadora
+
+**¿Qué hace en nuestro proyecto? / What does it do in our project?**
+- Captura video de la cámara en tiempo real
+- Procesa cada frame (imagen) antes de enviarlo a YOLO
+- Dibuja los rectángulos rojos alrededor de las plagas detectadas
+- Convierte el video para mostrarlo en la aplicación web
+
+**Ejemplo visual / Visual example:**
+```
+Imagen original → OpenCV procesa → YOLO detecta → OpenCV dibuja → Resultado final
+```
+
+---
+
+#### 🌐 **Flask** - El Servidor Web / The Web Server
+**¿Qué es? / What is it?**
+- Flask es un framework (marco de trabajo) para crear aplicaciones web
+- Te permite crear páginas web que pueden ejecutar código Python
+- Es como un puente entre tu código Python y el navegador web
+
+**¿Por qué lo usamos? / Why do we use it?**
+- Es simple y fácil de aprender
+- Perfecto para crear interfaces web interactivas
+- Permite que cualquier persona use nuestro sistema desde un navegador
+
+**¿Cómo funciona? / How does it work?**
+1. **Backend**: Nuestro código Python corre en el servidor
+2. **Frontend**: La interfaz web se muestra en el navegador
+3. **Comunicación**: Flask conecta ambos lados
+
+---
+
+#### 🔥 **PyTorch** - El Motor de Inteligencia Artificial / The AI Engine
+**¿Qué es? / What is it?**
+- PyTorch es una librería especializada en inteligencia artificial
+- Permite crear y entrenar redes neuronales (como el cerebro de la IA)
+- Es como darle superpoderes de aprendizaje a la computadora
+
+**¿Por qué es importante? / Why is it important?**
+- YOLOv8 está construido sobre PyTorch
+- Maneja las operaciones matemáticas complejas de la IA
+- Puede usar GPU para hacer todo súper rápido
+
+**Analogía simple / Simple analogy:**
+- Si YOLO es el cerebro, PyTorch es el sistema nervioso
+- Si Python es el idioma, PyTorch es el vocabulario especializado
+
+---
+
+#### 🎨 **HTML/CSS/JavaScript** - La Interfaz Visual / The Visual Interface
+**¿Qué son? / What are they?**
+- **HTML**: La estructura de la página web (como los cimientos de una casa)
+- **CSS**: El diseño y colores (como la pintura y decoración)
+- **JavaScript**: La interactividad (como los interruptores y botones)
+
+**¿Por qué los necesitamos? / Why do we need them?**
+- Crean la interfaz bonita que ves en el navegador
+- Permiten que interactúes con el sistema (botones, sliders, etc.)
+- Hacen que el sistema sea fácil de usar para cualquier persona
+
+---
+
+#### 📊 **NumPy/Pandas** - Los Asistentes de Datos / The Data Assistants
+**¿Qué son? / What are they?**
+- **NumPy**: Maneja arrays (listas de números) de manera súper eficiente
+- **Pandas**: Organiza y analiza datos en tablas (como Excel pero programático)
+
+**¿Por qué los usamos? / Why do we use them?**
+- Las imágenes son arrays de números (píxeles)
+- Necesitamos organizar y procesar mucha información
+- Son súper rápidos para operaciones matemáticas
+
+---
+
+### 🔄 **Cómo Trabajan Juntas Todas las Tecnologías / How All Technologies Work Together**
+
+```
+📹 Cámara → 🎥 OpenCV → 🧠 YOLOv8 → 📊 Procesamiento → 🌐 Flask → 🎨 Interfaz Web
+    ↓           ↓          ↓            ↓              ↓         ↓
+  Video      Imágenes   Detección    Datos         Servidor   Usuario
+  Raw        Procesadas  de Plagas   Organizados   Web        Ve Resultado
+```
+
+**Explicación paso a paso / Step-by-step explanation:**
+
+1. **📹 Cámara**: Captura video en tiempo real
+2. **🎥 OpenCV**: Toma cada frame del video y lo prepara
+3. **🧠 YOLOv8**: Analiza la imagen y detecta plagas
+4. **📊 Procesamiento**: Organiza los datos de detección
+5. **🌐 Flask**: Envía todo a la aplicación web
+6. **🎨 Interfaz Web**: Muestra el resultado de forma bonita
+
+---
+
+### 🎓 **Conceptos Clave para Entender / Key Concepts to Understand**
+
+#### **Inteligencia Artificial (IA) / Artificial Intelligence (AI)**
+- Es como enseñar a una computadora a pensar y decidir
+- En nuestro caso: enseñarle a reconocer plagas en fotos
+
+#### **Machine Learning (Aprendizaje Automático)**
+- Es cuando la computadora aprende por sí sola viendo ejemplos
+- Cuantos más ejemplos vea, mejor se vuelve
+
+#### **Red Neuronal / Neural Network**
+- Es como un cerebro artificial hecho de código
+- Tiene "neuronas" que se conectan y procesan información
+
+#### **Detección de Objetos / Object Detection**
+- Es la capacidad de encontrar y etiquetar objetos en imágenes
+- Como cuando tú ves una foto y dices "ahí hay un gato"
+
+---
+
+### 🚀 **¿Por Qué Este Proyecto es Perfecto para Aprender? / Why is This Project Perfect for Learning?**
+
+1. **🎯 Proyecto Real**: No es solo teoría, es algo que realmente funciona
+2. **🔧 Tecnologías Modernas**: Usa las herramientas que se usan en la industria
+3. **📚 Aprendizaje Práctico**: Ves resultados inmediatos de tu código
+4. **🌍 Impacto Social**: Puede ayudar a agricultores reales
+5. **💼 Portfolio**: Es un proyecto impresionante para mostrar
+
+---
+
 ## 🚀 Inicio Rápido / Quick Start
 
 ### ⚡ Para Principiantes - 3 Pasos Simples / For Beginners - 3 Simple Steps
@@ -386,7 +557,7 @@ Este proyecto está bajo la Licencia MIT. Ver el archivo `LICENSE` para más det
 
 ## 👨‍💻 Autor / Author
 
-**Asistente AI** - *Desarrollo inicial* / *Initial development*
+**Rafael Hernandez** - *Desarrollo inicial* / *Initial development*
 
 ## 🙏 Agradecimientos / Acknowledgments
 
