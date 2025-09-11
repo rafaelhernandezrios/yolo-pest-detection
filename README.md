@@ -30,6 +30,62 @@
 **- 📊 Detailed performance and evaluation metrics**
 **- 🌍 Bilingual (Spanish/English) for global reach**
 
+## 📋 Menú de Navegación / Navigation Menu
+
+### 🚀 **Inicio Rápido / Quick Start**
+- [⚡ Para Principiantes - 3 Pasos Simples](#-para-principiantes--3-pasos-simples--for-beginners---3-simple-steps)
+- [📥 Paso 1: Descargar el Dataset](#-paso-1-descargar-el-dataset--step-1-download-dataset)
+- [🔧 Paso 2: Instalar Dependencias](#-paso-2-instalar-dependencias--step-2-install-dependencies)
+- [🚀 Paso 3: Ejecutar la Aplicación](#-paso-3-ejecutar-la-aplicación--step-3-run-application)
+- [🎯 ¿Qué Esperar?](#-qué-esperar--what-to-expect)
+- [🆘 ¿Problemas?](#-problemas--problems)
+
+### 🧠 **Tecnologías y Conceptos / Technologies and Concepts**
+- [🧠 Tecnologías Utilizadas - Explicación para Principiantes](#-tecnologías-utilizadas---explicación-para-principiantes)
+- [🐍 Python - El Lenguaje de Programación](#-python---el-lenguaje-de-programación--the-programming-language)
+- [🧠 YOLOv8 - El Cerebro que Detecta Plagas](#-yolov8---el-cerebro-que-detecta-plagas--the-brain-that-detects-pests)
+- [🎥 OpenCV - Los Ojos del Sistema](#-opencv---los-ojos-del-sistema--the-eyes-of-the-system)
+- [🌐 Flask - El Servidor Web](#-flask---el-servidor-web--the-web-server)
+- [🔥 PyTorch - El Motor de IA](#-pytorch---el-motor-de-inteligencia-artificial--the-ai-engine)
+- [🎨 HTML/CSS/JavaScript - La Interfaz Visual](#-htmlcssjavascript---la-interfaz-visual--the-visual-interface)
+- [📊 NumPy/Pandas - Los Asistentes de Datos](#-numpypandas---los-asistentes-de-datos--the-data-assistants)
+- [🔄 Cómo Trabajan Juntas Todas las Tecnologías](#-cómo-trabajan-juntas-todas-las-tecnologías--how-all-technologies-work-together)
+- [🎓 Conceptos Clave para Entender](#-conceptos-clave-para-entender--key-concepts-to-understand)
+
+### 📋 **Requisitos y Configuración / Requirements and Setup**
+- [📋 Requisitos del Sistema](#-requisitos-del-sistema--system-requirements)
+- [🖥️ Hardware Mínimo](#️-hardware-mínimo--minimum-hardware)
+- [📦 Versiones Probadas](#-versiones-probadas--tested-versions)
+- [⚡ Rendimiento Esperado](#-rendimiento-esperado--expected-performance)
+
+### 🌐 **Aplicación Web / Web Application**
+- [🎯 Características Principales](#-características-principales--main-features)
+- [🚀 Cómo Ejecutar](#-cómo-ejecutar--how-to-run)
+- [🎮 Controles de la Aplicación](#-controles-de-la-aplicación--application-controls)
+- [📊 Información en Tiempo Real](#-información-en-tiempo-real--real-time-information)
+
+### 💻 **Scripts y Código / Scripts and Code**
+- [🚀 Scripts Disponibles](#-scripts-disponibles--available-scripts)
+- [🌐 Aplicación Web (Recomendada)](#-aplicación-web-recomendada--web-application-recommended)
+- [⚡ Detección Rápida en Consola](#-detección-rápida-en-consola--fast-console-detection)
+- [🧠 Entrenamiento del Modelo](#-entrenamiento-del-modelo--model-training)
+
+### 📊 **Datos y Resultados / Data and Results**
+- [📊 Clases de Plagas Detectables](#-clases-de-plagas-detectables--detectable-pest-classes)
+- [❓ Preguntas Frecuentes](#-preguntas-frecuentes--faq)
+- [🎥 Cámara](#-cámara--camera)
+- [🎯 Precisión y Rendimiento](#-precisión-y-rendimiento--accuracy-and-performance)
+- [📊 Datos y Entrenamiento](#-datos-y-entrenamiento--data-and-training)
+- [🐛 Problemas Comunes](#-problemas-comunes--common-issues)
+
+### 🤝 **Contribución y Licencia / Contributing and License**
+- [🤝 Contribuciones](#-contribuciones--contributing)
+- [📄 Licencia](#-licencia--license)
+- [👨‍💻 Autor](#-autor--author)
+- [🙏 Agradecimientos](#-agradecimientos--acknowledgments)
+
+---
+
 ## 🧠 Tecnologías Utilizadas - Explicación para Principiantes
 ## 🧠 Technologies Used - Explanation for Beginners
 
@@ -201,6 +257,10 @@ Imagen original → OpenCV procesa → YOLO detecta → OpenCV dibuja → Result
 
 ---
 
+**[⬆️ Volver al Menú / Back to Menu](#-menú-de-navegación--navigation-menu)**
+
+---
+
 ## 🚀 Inicio Rápido / Quick Start
 
 ### ⚡ Para Principiantes - 3 Pasos Simples / For Beginners - 3 Simple Steps
@@ -347,6 +407,12 @@ python realtime_fast.py
 - Asegúrate de que Python 3.8+ está instalado
 - Reinstala las dependencias: `pip install -r requirements.txt --force-reinstall`
 
+---
+
+**[⬆️ Volver al Menú / Back to Menu](#-menú-de-navegación--navigation-menu)**
+
+---
+
 ## 📋 Requisitos del Sistema / System Requirements
 
 ### 🖥️ Hardware Mínimo / Minimum Hardware
@@ -424,6 +490,12 @@ python web_app.py
 - **Detecciones recientes**: Lista de las últimas detecciones con confianza
 - **Imágenes de ejemplo**: Galería visual de cada tipo de plaga
 
+---
+
+**[⬆️ Volver al Menú / Back to Menu](#-menú-de-navegación--navigation-menu)**
+
+---
+
 ## 💻 Scripts de Detección / Detection Scripts
 
 ### 🚀 Scripts Disponibles / Available Scripts
@@ -475,6 +547,12 @@ python train_pest_detection.py
 - mAP (precisión promedio)
 - Precision y Recall
 - F1-Score
+
+---
+
+**[⬆️ Volver al Menú / Back to Menu](#-menú-de-navegación--navigation-menu)**
+
+---
 
 ## 📊 Clases de Plagas Detectables / Detectable Pest Classes
 
@@ -540,6 +618,12 @@ python train_pest_detection.py
 **P: La aplicación web no se abre / Q: Web app doesn't open**
 - **R:** Verifica que el puerto 5000 no esté en uso
 - **R:** Prueba con otro puerto: `app.run(port=5001)`
+
+---
+
+**[⬆️ Volver al Menú / Back to Menu](#-menú-de-navegación--navigation-menu)**
+
+---
 
 ## 🤝 Contribuciones / Contributing
 
