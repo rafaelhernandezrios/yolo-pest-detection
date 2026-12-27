@@ -1,4 +1,16 @@
 # 🐛 Sistema de Detección de Plagas con YOLOv8
+
+**Ruta rápida** · [Entrenamiento](train_pest_detection.py) · [Cámara](realtime_fast.py) · [Interfaz web](web_app.py)
+
+Descarga el dataset indicado abajo y verifica `dataset/data.yaml`. Entrena con `python train_pest_detection.py`. El programa imprime la ruta de los mejores pesos. Si el entrenamiento crea una carpeta numerada, usa esa ruta en la misma terminal antes de ejecutar la interfaz.
+
+```bash
+export PEST_WEIGHTS="/path/to/run/weights/best.pt"
+python verificar_instalacion.py
+python web_app.py
+```
+
+PowerShell: `$env:PEST_WEIGHTS = "C:\path\to\run\weights\best.pt"`. The camera, web app and installation check share this setting. By default they look for `runs/train/pest_detection_yolov8/weights/best.pt`. The requirements file targets a CUDA 12.1 PyTorch environment. The dataset and trained weights must be supplied separately.
 ## 🐛 Pest Detection System with YOLOv8
 
 [![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://python.org)
@@ -379,7 +391,7 @@ python realtime_fast.py
 **Primera vez / First time:**
 - El entrenamiento tomará 30-60 minutos dependiendo de tu hardware
 - Verás el progreso en la consola con métricas de entrenamiento
-- Al final tendrás un modelo entrenado en `runs/train/pest_detection_yolov88/weights/best.pt`
+- Al final tendrás un modelo entrenado en `runs/train/pest_detection_yolov8/weights/best.pt`
 
 **Uso normal / Normal use:**
 - La aplicación web se abre en tu navegador
