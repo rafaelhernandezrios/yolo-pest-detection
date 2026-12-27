@@ -134,7 +134,7 @@ def main():
             all_good = False
     
     # Verificar modelo entrenado
-    model_path = "runs/train/pest_detection_yolov88/weights/best.pt"
+    model_path = os.environ.get("PEST_WEIGHTS", "runs/train/pest_detection_yolov8/weights/best.pt")
     if os.path.exists(model_path):
         print(f"   ✅ Modelo entrenado / Trained model: {model_path}")
     else:
