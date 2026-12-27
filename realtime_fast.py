@@ -24,7 +24,7 @@ def fast_realtime_detection(conf_threshold=0.5, camera_index=0):
     print("="*50)
     
     # Cargar modelo / Load model
-    model_path = "runs/train/pest_detection_yolov88/weights/best.pt"
+    model_path = os.environ.get("PEST_WEIGHTS", "runs/train/pest_detection_yolov8/weights/best.pt")
     
     if not os.path.exists(model_path):
         print(f"❌ Modelo no encontrado / Model not found: {model_path}")
