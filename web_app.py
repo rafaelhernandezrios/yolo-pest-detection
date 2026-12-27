@@ -269,7 +269,7 @@ class WebPestDetector:
         return self.detection_data.copy()
 
 # Instancia global del detector / Global detector instance
-detector = WebPestDetector('runs/train/pest_detection_yolov88/weights/best.pt')
+detector = WebPestDetector(os.environ.get("PEST_WEIGHTS", "runs/train/pest_detection_yolov8/weights/best.pt"))
 
 @app.route('/')
 def index():
