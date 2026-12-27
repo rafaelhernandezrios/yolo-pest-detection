@@ -124,7 +124,8 @@ def main():
         results = model.train(**config)
         
         print("¡Entrenamiento completado! / Training completed!")
-        print(f"Resultados guardados en / Results saved in: {config['project']}/{config['name']}")
+        weights = model.trainer.best
+        print(f"PEST_WEIGHTS={weights}")
         
         # Mostrar métricas finales / Show final metrics
         if hasattr(results, 'results_dict'):
@@ -147,7 +148,7 @@ def main():
     print()
     print("Para usar tu modelo entrenado:")
     print("To use your trained model:")
-    print("  model = YOLO('runs/train/pest_detection_yolov8/weights/best.pt')")
+    print(f"  model = YOLO({str(weights)!r})")
     print("  results = model('path/to/image.jpg')")
 
 if __name__ == "__main__":
